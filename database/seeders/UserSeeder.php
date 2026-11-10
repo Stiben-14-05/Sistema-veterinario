@@ -15,23 +15,23 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Carlos Admin',
+            'name' => 'Jherark Admin',
             'email' => 'admin@veterinaria.com',
-            'password' => Hash::make('password123'),
+            'password' => 'password123',
             'role' => 'admin',
         ]);
 
         User::create([
             'name' => 'Dra. Gaby Gn',
             'email' => 'vet@veterinaria.com',
-            'password' => Hash::make('password123'),
+            'password' => 'password123',
             'role' => 'veterinario',
         ]);
 
         User::create([
             'name' => 'Stibhen Verde',
             'email' => 'cliente@veterinaria.com',
-            'password' => Hash::make('password123'),
+            'password' => 'password123',
             'role' => 'propietario',
         ]);
     }
