@@ -12,9 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('mascotas', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        $table->id();
+        $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
+        $table->string('nombre');
+        $table->string('especie');
+        $table->string('raza');
+        $table->string('sexo');
+        $table->date('fecha_nacimiento');
+        $table->decimal('peso', 5, 2);
+        $table->text('observaciones')->nullable();
+        $table->timestamps();
+    });
     }
 
     /**
