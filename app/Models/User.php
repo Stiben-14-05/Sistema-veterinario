@@ -56,4 +56,9 @@ class User extends Authenticatable implements MustVerifyEmail
             ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
             : $initials;
     }
+
+    public function mascotas()
+    {
+        return $this->hasMany(Mascota::class, 'user_id');
+    }
 }
