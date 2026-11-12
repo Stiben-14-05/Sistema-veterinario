@@ -22,4 +22,4 @@ Route::middleware(['auth', 'role:propietario'])->prefix('propietario')->name('pr
     Route::get('/mascotas/crear', [MascotaController::class, 'create'])->name('mascotas.create');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__.'/settings.php';
