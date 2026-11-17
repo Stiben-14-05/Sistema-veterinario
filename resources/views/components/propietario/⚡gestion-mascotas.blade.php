@@ -5,7 +5,7 @@ use App\Models\Mascota;
 use Illuminate\Support\Facades\Auth;
 
 
-new class extends Component
+new #[Layout('layouts.app')] class extends Component
 {
     public $nombre, $especie, $raza, $sexo, $fecha_nacimiento, $peso, $observaciones;
 
@@ -52,8 +52,9 @@ new class extends Component
         
         $mascotas = Auth::user()->mascotas()->latest()->get();
 
-        return view('livewire.propietario.gestion-mascotas', compact('mascotas'))
-            ->layout('layouts.app');
+        return $this->view([
+               'mascotas' => $mascotas,
+        ]);
     }
 };
 ?>
@@ -80,14 +81,14 @@ new class extends Component
             
             <form wire:submit.prevent="registrarMascota" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Nombre</label>
-                    <input type="text" wire:model="nombre" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Nombre</label>
+                    <input type="text" wire:model="nombre" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                     @error('nombre') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Especie</label>
-                    <select wire:model="especie" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Especie</label>
+                    <select wire:model="especie" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                         <option value="">Seleccione...</option>
                         <option value="Perro">Perro</option>
                         <option value="Gato">Gato</option>
@@ -98,14 +99,14 @@ new class extends Component
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Raza</label>
-                    <input type="text" wire:model="raza" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Raza</label>
+                    <input type="text" wire:model="raza" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                     @error('raza') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Sexo</label>
-                    <select wire:model="sexo" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Sexo</label>
+                    <select wire:model="sexo" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                         <option value="">Seleccione...</option>
                         <option value="Macho">Macho</option>
                         <option value="Hembra">Hembra</option>
@@ -114,20 +115,20 @@ new class extends Component
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Fecha de Nacimiento</label>
-                    <input type="date" wire:model="fecha_nacimiento" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Fecha de Nacimiento</label>
+                    <input type="date" wire:model="fecha_nacimiento" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                     @error('fecha_nacimiento') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Peso (kg)</label>
-                    <input type="number" step="0.1" wire:model="peso" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Peso (kg)</label>
+                    <input type="number" step="0.1" wire:model="peso" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                     @error('peso') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700">Observaciones / Alergias</label>
-                    <textarea wire:model="observaciones" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></textarea>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-black-200">Observaciones / Alergias</label>
+                    <textarea wire:model="observaciones" class="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"></textarea>
                     @error('observaciones') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
                 </div>
 
