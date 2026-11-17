@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('citas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('mascota_id')->constrained('mascotas')->onDelete('cascade');
+            $table->date('fecha');
+            $table->time('hora');
+            $table->string('motivo', 150);
+            $table->enum('estado', ['Pendiente', 'Atendida', 'Cancelada'])->default('Pendiente');
             $table->timestamps();
         });
     }
