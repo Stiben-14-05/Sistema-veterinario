@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Livewire\Propietario;
+
 use App\Models\Cita;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
