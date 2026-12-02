@@ -1,14 +1,13 @@
 <?php
 
-namespace App\Livewire\Veterinario;
 
 use App\Models\Cita;
 use Illuminate\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-#[Layout('layouts.app')]
-class AgendaCitas extends Component
+
+new #[Layout('layouts.app')] class extends Component
 {
  
     public function marcarAtendida(int $citaId): void
@@ -19,12 +18,23 @@ class AgendaCitas extends Component
     }
 
    
-    public function render(): View
+    public function render()
     {
-        $citas = Cita::with(['mascota', 'propietario'])->orderBy('fecha')->get();
-        return view('livewire.veterinario.agenda-citas', compact('citas'));
+        $citas = Cita::with(['mascota', 'propietario'])
+        ->orderBy('fecha')
+        ->get();
+        return $this->view ([
+            'citas' => $citas,
+        ]);
+        
+
+        
     }
-}
+
+    
+};
+
+
 ?>
 
 <div>

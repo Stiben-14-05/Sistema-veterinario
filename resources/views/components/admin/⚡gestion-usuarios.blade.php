@@ -7,8 +7,7 @@ use Illuminate\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-#[Layout('layouts.app')]
-class GestionUsuarios extends Component
+new #[Layout('layouts.app')] class extends Component
 {
     public string $name = '';
     public string $email = '';
@@ -49,5 +48,10 @@ class GestionUsuarios extends Component
 ?>
 
 <div>
-    {{-- Knowing is not enough; we must apply. Being willing is not enough; we must do. - Leonardo da Vinci --}}
+    h1>Gestión de Usuarios</h1>
+    <form wire:submit.prevent="crearUsuario">
+        <div>
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" wire:model="name">
+            @error('name') <span class="error">{{ $message }}</span> @enderror
 </div>

@@ -9,8 +9,7 @@ use Illuminate\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-#[Layout('layouts.app')]
-class GestionCitas extends Component
+new #[Layout('layouts.app')] class extends Component
 {
     public ?int $mascota_id = null;
     public string $fecha = '';
@@ -67,17 +66,17 @@ class GestionCitas extends Component
         }
     }
 
-    public function render(): View
-    {
-        return view('livewire.propietario.gestion-citas', [
-            'mascotas' => Auth::user()->mascotas()->orderBy('nombre')->get(),
-            'citas'    => Cita::with('mascota')
-                ->where('user_id', Auth::id())
-                ->orderByDesc('fecha')
-                ->orderByDesc('hora')
-                ->get(),
-        ]);
-    }
+    public function render()
+{
+    return $this->view([
+        'mascotas' => Auth::user()->mascotas()->orderBy('nombre')->get(),
+        'citas'    => Cita::with('mascota')
+            ->where('user_id', Auth::id())
+            ->orderByDesc('fecha')
+            ->orderByDesc('hora')
+            ->get(),
+    ]);
+}
 }
 ?>
 

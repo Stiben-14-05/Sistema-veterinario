@@ -27,14 +27,12 @@ Route::middleware(['auth', 'role:propietario'])->prefix('propietario')->name('pr
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::livewire('/usuarios', 'admin.gestion-usuarios')->name('usuarios');
+    Route::livewire('/usuario', 'admin.gestion-usuarios')->name('usuario');
 });
 
 
-
-
 Route::middleware(['auth', 'role:veterinario'])->prefix('veterinario')->name('veterinario.')->group(function () {
-    Route::livewire('/agenda', 'veterinario.gestion-citas')->name('agenda');
+    Route::livewire('/agenda', 'veterinario.agenda-citas')->name('agenda');
 });
 
 
