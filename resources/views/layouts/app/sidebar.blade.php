@@ -11,24 +11,36 @@
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
-                </flux:sidebar.group>
-            </flux:sidebar.nav>
+                    <flux:sidebar.group :heading="__('Plataforma')" class="grid">
+                        <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')">
+                            Dashboard
+                        </flux:sidebar.item>
 
-            <flux:spacer />
+                        @if(auth()->user()->role === 'admin')
+                            <flux:sidebar.item icon="users" :href="route('admin.usuarios.index')" :current="request()->routeIs('admin.usuarios.*')">
+                                Gestión de Usuarios
+                            </flux:sidebar.item>
+                        @endif
 
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
+                        @if(auth()->user()->role === 'propietario')
+                            <flux:sidebar.item icon="heart" :href="route('propietario.mascotas.index')" :current="request()->routeIs('propietario.mascotas.*')">
+                                Mis Mascotas
+                            </flux:sidebar.item>
+                            <flux:sidebar.item icon="calendar" :href="route('propietario.citas.index')" :current="request()->routeIs('propietario.citas.*')">
+                                Mis Citas
+                            </flux:sidebar.item>
+                        @endif
 
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
+                        @if(auth()->user()->role === 'veterinario')
+                            <flux:sidebar.item icon="clipboard-document-list" :href="route('veterinario.agenda.index')" :current="request()->routeIs('veterinario.agenda.*')">
+                                Agenda Médica
+                            </flux:sidebar.item>
+                        @endif
+                    </flux:sidebar.group>
+                </flux:sidebar.nav>
+
+                <flux:spacer />
+
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
