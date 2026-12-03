@@ -41,6 +41,18 @@ class CitaController extends Controller
             'motivo.min'           => 'Describe el motivo en al menos 5 caracteres.',
         ]);
 
+         $citaOcupada = Cita::where('fecha', $request->fecha)
+        ->where('hora', $request->hora)
+        ->where('estado', '!=', 'Cancelada') // Permite reutilizar el horario si la anterior se canceló
+        ->exists();
+
+            if ($citaOcupada) {
+                return back()
+                    ->withErrors(['hora' => 'Este horario ya está reservado por otro paciente. Por favor, elige otra hora.'])
+                    ->withInput();
+            }
+
+
         Cita::create([
             'user_id'    => Auth::id(),
             'mascota_id' => $validated['mascota_id'],
