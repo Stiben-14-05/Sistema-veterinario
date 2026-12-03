@@ -25,7 +25,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -60,5 +60,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function mascotas()
     {
         return $this->hasMany(Mascota::class, 'user_id');
+    }
+
+    public function citas()
+    {
+        return $this->hasMany(Cita::class, 'user_id');
     }
 }
