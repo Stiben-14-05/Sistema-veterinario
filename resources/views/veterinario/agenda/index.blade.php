@@ -1,4 +1,4 @@
-<x-layouts.app title="Agenda de Citas - Veterinario">
+<x-layouts::app title="Agenda de Citas - Veterinario">
     <div class="py-12 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
         <h2 class="font-semibold text-xl text-gray-800 dark:text-white leading-tight">
@@ -72,4 +72,4 @@
             </div>
         </div>
     </div>
-</x-layouts.app>
+</x-layouts::app>
