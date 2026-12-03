@@ -31,10 +31,18 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
         ]);
 
-        $propietario = User::create([
+        $propietario1 = User::create([
             'name' => 'Stibhen Verde',
             'email' => 'propietario@veterinaria.com',
-            'password' => Hash::make('Prop12345'),
+            'password' => Hash::make('Prop1-123'),
+            'role' => 'propietario',
+            'email_verified_at' => now(),
+        ]);
+
+        $propietario2 = User::create([
+            'name' => 'JH De la Cruz',
+            'email' => 'cliente2@veterinaria.com',
+            'password' => Hash::make('Prop2-123'),
             'role' => 'propietario',
             'email_verified_at' => now(),
         ]);
