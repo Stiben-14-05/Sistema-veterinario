@@ -41,14 +41,14 @@ class DatabaseSeeder extends Seeder
 
         $propietario2 = User::create([
             'name' => 'JH De la Cruz',
-            'email' => 'cliente2@veterinaria.com',
+            'email' => 'propietario2@veterinaria.com',
             'password' => Hash::make('Prop2-123'),
             'role' => 'propietario',
             'email_verified_at' => now(),
         ]);
 
         $mascota = Mascota::create([
-            'user_id' => $propietario->id,
+            'user_id' => $propietario1->id,
             'nombre' => 'Max',
             'especie' => 'Perro',
             'raza' => 'Labrador',
@@ -58,8 +58,19 @@ class DatabaseSeeder extends Seeder
             'observaciones' => 'Vacunas al día',
         ]);
 
+        $mascota2 =Mascota::create([
+                'user_id' => $propietario2->id,
+                'nombre' => 'Luna',
+                'especie' => 'Gato',
+                'raza' => 'Siamés',
+                'sexo' => 'Hembra',
+                'fecha_nacimiento' => '2022-08-15',
+                'peso' => 4.2,
+                'observaciones' => 'Vacunas al día.',
+            ]);
+
         Cita::create([
-            'user_id' => $propietario->id,
+            'user_id' => $propietario1->id,
             'mascota_id' => $mascota->id,
             'fecha' => now()->addDays(2)->format('Y-m-d'),
             'hora' => '10:30',
